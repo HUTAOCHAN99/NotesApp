@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes Board - Aplikasi Catatan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-sticky-note"></i> Notes Board</h2>
+            </div>
+            
+            <!-- Tombol Plus untuk Template -->
+            <div class="template-trigger" id="templateTrigger">
+                <i class="fas fa-plus-circle"></i>
+                <span>Buat Catatan</span>
+            </div>
+            
+            <!-- Panel Template (akan muncul saat tombol plus diklik) -->
+            <div class="template-panel" id="templatePanel">
+                <h3>Pilih Template Warna</h3>
+                <div class="template-grid">
+                    <div class="template-item" data-color="#fff9c4" data-icon="fas fa-star">
+                        <div class="color-preview" style="background: #fff9c4"></div>
+                        <span>Kuning</span>
+                    </div>
+                    <div class="template-item" data-color="#c8e6c9" data-icon="fas fa-leaf">
+                        <div class="color-preview" style="background: #c8e6c9"></div>
+                        <span>Hijau</span>
+                    </div>
+                    <div class="template-item" data-color="#ffcdd2" data-icon="fas fa-heart">
+                        <div class="color-preview" style="background: #ffcdd2"></div>
+                        <span>Merah Muda</span>
+                    </div>
+                    <div class="template-item" data-color="#bbdefb" data-icon="fas fa-cloud">
+                        <div class="color-preview" style="background: #bbdefb"></div>
+                        <span>Biru</span>
+                    </div>
+                    <div class="template-item" data-color="#d1c4e9" data-icon="fas fa-moon">
+                        <div class="color-preview" style="background: #d1c4e9"></div>
+                        <span>Ungu</span>
+                    </div>
+                    <div class="template-item" data-color="#ffe0b2" data-icon="fas fa-sun">
+                        <div class="color-preview" style="background: #ffe0b2"></div>
+                        <span>Oranye</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistik -->
+            <div class="sidebar-stats">
+                <div class="stat-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span id="totalNotes">0</span>
+                    <small>Total Catatan</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header dengan Search -->
+            <div class="main-header">
+                <h1>Catatan Saya</h1>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Cari catatan...">
+                </div>
+            </div>
+
+            <!-- Board Container -->
+            <div class="board-container">
+                <div class="board-columns">
+                    <!-- Kolom Semua Catatan -->
+                    <div class="column">
+                        <div class="column-header">
+                            <h3><i class="fas fa-inbox"></i> Semua Catatan</h3>
+                            <span class="column-count" id="allNotesCount">0</span>
+                        </div>
+                        <div class="notes-board" id="notesBoard">
+                            <!-- Notes akan ditampilkan di sini -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Form (untuk create/edit) -->
+    <div id="noteModal" class="modal">
+        <div class="modal-content" id="modalContent">
+            <div class="modal-header">
+                <h2 id="modalTitle">Tambah Catatan Baru</h2>
+                <button class="close-modal" onclick="closeNoteModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="noteForm">
+                <input type="hidden" id="noteId">
+                <input type="hidden" id="noteColor" value="#fff9c4">
+                <input type="hidden" id="noteIcon" value="fas fa-star">
+                
+                <div class="form-group">
+                    <label for="judul">Judul</label>
+                    <input type="text" id="judul" required placeholder="Masukkan judul catatan...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="isi">Isi Catatan</label>
+                    <textarea id="isi" required placeholder="Tulis isi catatan Anda..." rows="5"></textarea>
+                </div>
+                
+                <!-- Color Picker di Modal -->
+                <div class="form-group">
+                    <label>Warna Catatan</label>
+                    <div class="color-picker">
+                        <div class="color-option" data-color="#fff9c4" data-icon="fas fa-star" style="background: #fff9c4" title="Kuning"></div>
+                        <div class="color-option" data-color="#c8e6c9" data-icon="fas fa-leaf" style="background: #c8e6c9" title="Hijau"></div>
+                        <div class="color-option" data-color="#ffcdd2" data-icon="fas fa-heart" style="background: #ffcdd2" title="Merah Muda"></div>
+                        <div class="color-option" data-color="#bbdefb" data-icon="fas fa-cloud" style="background: #bbdefb" title="Biru"></div>
+                        <div class="color-option" data-color="#d1c4e9" data-icon="fas fa-moon" style="background: #d1c4e9" title="Ungu"></div>
+                        <div class="color-option" data-color="#ffe0b2" data-icon="fas fa-sun" style="background: #ffe0b2" title="Oranye"></div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn" class="btn-primary">
+                        <i class="fas fa-save"></i> Simpan
+                    </button>
+                    <button type="button" onclick="closeNoteModal()" class="btn-secondary">
+                        <i class="fas fa-times"></i> Batal
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2><i class="fas fa-trash"></i> Hapus Catatan</h2>
+            </div>
+            <p style="margin: 20px 0;">Apakah Anda yakin ingin menghapus catatan ini?</p>
+            <div class="form-actions">
+                <button onclick="confirmDelete()" class="btn-delete">
+                    <i class="fas fa-trash"></i> Ya, Hapus
+                </button>
+                <button onclick="closeDeleteModal()" class="btn-secondary">
+                    <i class="fas fa-times"></i> Batal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
